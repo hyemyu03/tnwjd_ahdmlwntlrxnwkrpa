@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>금융 학습 · 데모</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f6f6f6; --ink:#111; --muted:#6b7280;
+      --brand:#f6c34a; --tab:#86e3f1; --tab-ink:#063c4a;
+      --radius:24px; --shadow: 0 8px 18px rgba(0,0,0,.10);
+      --maxw:460px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; background:var(--bg); color:var(--ink);
+      font-family:"Noto Sans KR", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      display:flex; justify-content:center; align-items:stretch;
+    }
+    .app{
+      width:min(94vw,var(--maxw)); margin:auto; display:flex; flex-direction:column;
+      min-height:100svh; gap:14px; padding:16px 16px 86px; position:relative;
+    }
+    header{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:10px; padding:2px 4px 0;
+    }
+    header h1{font-size:28px; margin:0; letter-spacing:.5px; font-weight:900}
+    .toggle{--h:36px; --w:84px; inline-size:var(--w); block-size:var(--h);
+      background:#eee; border-radius:999px; padding:4px; position:relative; cursor:pointer;
+      box-shadow:inset 0 0 0 2px rgba(0,0,0,.04);
+    }
+    .toggle input{appearance:none; position:absolute; inset:0; margin:0; opacity:0}
+    .knob{
+      inline-size:calc(var(--h) - 8px); block-size:calc(var(--h) - 8px);
+      border-radius:50%; background:#ddd; transition:transform .25s ease, background .2s ease;
+      box-shadow:0 2px 6px rgba(0,0,0,.15);
+    }
+    .toggle[data-on="true"]{background:#f3f4f6}
+    .toggle[data-on="true"] .knob{
+      transform:translateX(calc(var(--w) - var(--h)));
+      background:var(--brand);
+    }
+    .screen{
+      display:none; gap:14px;
+      background:white; border-radius:calc(var(--radius) + 6px);
+      padding:10px; box-shadow:var(--shadow);
+    }
+    .screen.active{display:flex; flex-direction:column}
+    .shot{
+      width:100%; border-radius:20px; box-shadow:0 6px 14px rgba(0,0,0,.10);
+      display:block; background:#fff; aspect-ratio:9/16; object-fit:cover;
+    }
+    .hint{font-size:13px; color:var(--muted); text-align:center; margin:-2px 4px 0;}
+    .tabbar{
+      position:fixed; left:50%; transform:translateX(-50%);
+      bottom:0; width:min(100%, var(--maxw));
+      padding:10px 14px 16px; background:linear-gradient(#f2c245,#ebb12a);
+      border-top-left-radius:18px; border-top-right-radius:18px;
+      box-shadow:0 -8px 18px rgba(0,0,0,.12);
+      display:grid; grid-template-columns:repeat(4,1fr); gap:12px;
+    }
+    .tab{
+      appearance:none; border:0; border-radius:999px; padding:12px 10px;
+      background:radial-gradient(120% 140% at 30% 20%, #b8effa, #6dd7ea);
+      color:var(--tab-ink); font-weight:800; letter-spacing:.5px; cursor:pointer;
+      box-shadow:0 6px 0 rgba(0,0,0,.20), 0 10px 18px rgba(0,0,0,.12);
+      transition:transform .03s ease;
+    }
+    .tab:active{ transform:translateY(2px); box-shadow:0 4px 0 rgba(0,0,0,.20); }
+    .navrow{display:flex; gap:8px; justify-content:center; flex-wrap:wrap}
+    .chip{font-size:13px; padding:8px 12px; border-radius:999px; background:#fff; box-shadow:var(--shadow); border:1px solid #eee;}
+    @media (min-width:680px){.app{padding-bottom:120px}.tabbar{padding-bottom:22px}}
+  </style>
+</head>
+<body>
+  <main class="app" id="app">
+    <header>
+      <h1 id="title">쉬운 설명 모드</h1>
+      <label class="toggle" id="easyToggle" data-on="true" aria-label="쉬운 설명 모드">
+        <input type="checkbox" checked>
+        <div class="knob"></div>
+      </label>
+    </header>
+    <section class="screen active" id="screen-easy">
+      <img class="shot" src="assets/001.png" alt="쉬운 설명 모드">
+    </section>
+    <section class="screen" id="screen-game"><img class="shot" src="assets/002.png" alt="게임"></section>
+    <section class="screen" id="screen-invest"><img class="shot" src="assets/003.png" alt="투자"></section>
+    <section class="screen" id="screen-home"><img class="shot" src="assets/004.png" alt="홈"></section>
+    <section class="screen" id="screen-shop"><img class="shot" src="assets/005.png" alt="상점"></section>
+    <nav class="tabbar">
+      <button class="tab" data-go="screen-home">홈</button>
+      <button class="tab" data-go="screen-invest">투자</button>
+      <button class="tab" data-go="screen-game">게임</button>
+      <button class="tab" data-go="screen-shop">상점</button>
+    </nav>
+  </main>
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    const screens = document.querySelectorAll('.screen');
+    function goto(id){
+      screens.forEach(s=>s.classList.toggle('active',s.id===id));
+    }
+    tabs.forEach(btn=>btn.addEventListener('click',()=>goto(btn.dataset.go)));
+  </script>
+</body>
+</html>
